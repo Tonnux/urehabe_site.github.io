@@ -8,6 +8,18 @@ html {
     scroll-behavior: smooth;
 }
 
+/* ===== Reset / Anti-overflow ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+
+img, svg, video, canvas, iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
 /* Overlay suave para imágenes de fondo */
 .bg-overlay {
     background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.9) 100%);
