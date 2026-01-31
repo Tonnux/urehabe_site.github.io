@@ -1,0 +1,55 @@
+/* ========================================
+   UREHABE - Estilos Personalizados
+   Unidad de Rehabilitación Especializada
+   ======================================== */
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Overlay suave para imágenes de fondo */
+.bg-overlay {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.9) 100%);
+}
+
+/* Animación suave para cards */
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(27, 79, 114, 0.15);
+}
+
+/* Franja decorativa lateral (elemento de marca) */
+.brand-stripe {
+    position: relative;
+}
+.brand-stripe::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    background: linear-gradient(180deg, #1B4F72 0%, #48C9B0 100%);
+}
+
+/* Botón flotante WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1); 
+    }
+    50% { 
+        transform: scale(1.05); 
+    }
+}
