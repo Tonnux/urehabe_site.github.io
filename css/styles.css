@@ -268,3 +268,49 @@ img, svg, video, canvas, iframe {
     color: #6b7280;
     line-height: 1.7;
 }
+
+/* ========================================
+   HERO - IMAGEN DE LA DOCTORA
+   ======================================== */
+.hero-doctor-img {
+    max-height: 500px;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+@media (max-width: 1023px) {
+    .hero-doctor-img {
+        max-height: 350px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-doctor-img {
+        max-height: 280px;
+    }
+}
+
+/* ========================================
+   COLABORADORES / EQUIPO
+   ======================================== */
+.team-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-avatar {
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover .team-avatar {
+    transform: scale(1.05);
+}
+
+/* Placeholder listo para reemplazar por imagen real */
+/* Para usar foto real: quitar el SVG y agregar:
+   <img src="img/colaboradores/nombre.jpg" alt="Nombre" class="w-full h-full object-cover"> 
+*/
