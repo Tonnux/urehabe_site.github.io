@@ -72,138 +72,154 @@ img, svg, video, canvas, iframe {
 }
 
 /* ========================================
-   GALERÍA DE IMÁGENES
+   GALERÍA CARRUSEL
    ======================================== */
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+.gallery-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
     gap: 1rem;
 }
 
-@media (min-width: 640px) {
-    .gallery-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (min-width: 1024px) {
-    .gallery-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.25rem;
-    }
-}
-
-.gallery-item {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    border-radius: 0.75rem;
+.gallery-viewport {
+    flex: 1;
     overflow: hidden;
-    cursor: pointer;
+    border-radius: 1rem;
+}
+
+.gallery-track {
+    display: flex;
+    transition: transform 0.4s ease-out;
+    gap: 1rem;
+}
+
+.gallery-slide {
+    flex-shrink: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(27, 79, 114, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.gallery-item:hover {
-    transform: scale(1.03);
-    box-shadow: 0 10px 30px rgba(27, 79, 114, 0.2);
+.gallery-slide:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px rgba(27, 79, 114, 0.2);
 }
 
-.gallery-item img {
+.gallery-slide img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.4s ease;
 }
 
-.gallery-item:hover img {
-    transform: scale(1.1);
+.gallery-slide:hover img {
+    transform: scale(1.05);
 }
 
-.gallery-item::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(27, 79, 114, 0.4) 0%, transparent 60%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
+/* Responsive: slides por vista */
+/* Móvil: 1 slide */
+.gallery-slide {
+    width: calc(100% - 0rem);
 }
 
-.gallery-item:hover::after {
-    opacity: 1;
+/* Tablet: 2 slides */
+@media (min-width: 768px) {
+    .gallery-slide {
+        width: calc(50% - 0.5rem);
+    }
 }
 
-/* ===== LIGHTBOX ===== */
-.lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background-color: rgba(0, 0, 0, 0.95);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+/* Desktop: 3 slides */
+@media (min-width: 1024px) {
+    .gallery-slide {
+        width: calc(33.333% - 0.667rem);
+    }
 }
 
-.lightbox.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.lightbox img {
-    max-width: 90vw;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 0.5rem;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    width: 3rem;
-    height: 3rem;
-    background: rgba(255, 255, 255, 0.1);
-    border: none;
-    border-radius: 50%;
-    color: white;
-    font-size: 1.5rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s;
-}
-
-.lightbox-close:hover {
-    background: rgba(255, 255, 255, 0.25);
-}
-
-.lightbox-nav {
+/* Botones de navegación */
+.gallery-nav {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     width: 3rem;
     height: 3rem;
-    background: rgba(255, 255, 255, 0.1);
+    background: white;
     border: none;
     border-radius: 50%;
-    color: white;
-    font-size: 1.25rem;
+    color: #1B4F72;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+    z-index: 10;
 }
 
-.lightbox-nav:hover {
-    background: rgba(255, 255, 255, 0.25);
+.gallery-nav:hover {
+    background: #1B4F72;
+    color: white;
+    transform: translateY(-50%) scale(1.1);
 }
 
-.lightbox-prev { left: 1rem; }
-.lightbox-next { right: 1rem; }
+.gallery-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.gallery-prev {
+    left: -1rem;
+}
+
+.gallery-next {
+    right: -1rem;
+}
+
+/* En móvil, botones más pequeños y dentro del contenedor */
+@media (max-width: 767px) {
+    .gallery-nav {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    
+    .gallery-prev {
+        left: 0.5rem;
+    }
+    
+    .gallery-next {
+        right: 0.5rem;
+    }
+}
+
+/* Dots de navegación */
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.gallery-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: #d1d5db;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.gallery-dot:hover {
+    background: #48C9B0;
+}
+
+.gallery-dot.active {
+    background: #1B4F72;
+    transform: scale(1.2);
+}
 
 /* ========================================
    FAQ ACORDEÓN
@@ -294,15 +310,56 @@ img, svg, video, canvas, iframe {
 /* ========================================
    COLABORADORES / EQUIPO
    ======================================== */
+
+/* Contenedor de categoría */
+#colaboradores .team-category {
+    margin-bottom: 3rem;
+}
+
+/* Subtítulo de categoría centrado */
+#colaboradores .team-category-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Contenedor de cards centrado con Flexbox */
+#colaboradores .team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* Card de colaborador */
 .team-card {
+    width: 280px;
+    max-width: 100%;
+    text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* En móvil, cards más anchas */
+@media (max-width: 639px) {
+    .team-card {
+        width: 100%;
+        max-width: 320px;
+    }
 }
 
 .team-card:hover {
     transform: translateY(-5px);
 }
 
+/* Avatar centrado */
 .team-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem auto;
     transition: transform 0.3s ease;
 }
 
@@ -310,7 +367,17 @@ img, svg, video, canvas, iframe {
     transform: scale(1.05);
 }
 
+/* Nombre y cargo centrados */
+.team-card h4,
+.team-card h3 {
+    text-align: center;
+}
+
+.team-card p {
+    text-align: center;
+}
+
 /* Placeholder listo para reemplazar por imagen real */
 /* Para usar foto real: quitar el SVG y agregar:
-   <img src="img/colaboradores/nombre.jpg" alt="Nombre" class="w-full h-full object-cover"> 
+   <img src="img/colaboradores/nombre.jpg" alt="Nombre" class="w-full h-full object-cover rounded-full"> 
 */

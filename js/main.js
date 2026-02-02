@@ -51,96 +51,251 @@ document.querySelectorAll('.service-card').forEach(el => {
     observer.observe(el);
 });
 
-// ===== GALERÍA CON LIGHTBOX =====
+// ===== GALERÍA CARRUSEL =====
 (function() {
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
-    const lightboxPrev = document.getElementById('lightbox-prev');
-    const lightboxNext = document.getElementById('lightbox-next');
-    const showMoreBtn = document.getElementById('gallery-show-more');
-    const hiddenItems = document.querySelectorAll('.gallery-item.hidden-item');
-
+    'use strict';
+    
+    // Elementos del DOM
+    const carousel = document.querySelector('.gallery-carousel');
+    if (!carousel) return;
+    
+    const track = carousel.querySelector('.gallery-track');
+    const slides = carousel.querySelectorAll('.gallery-slide');
+    const prevBtn = carousel.querySelector('.gallery-prev');
+    const nextBtn = carousel.querySelector('.gallery-next');
+    const dotsContainer = document.querySelector('.gallery-dots');
+    
+    if (!track || slides.length === 0) return;
+    
+    // Configuración
+    const CONFIG = {
+        autoplayInterval: 5000,  // 5 segundos
+        autoplayEnabled: true,
+        gap: 16  // 1rem en px
+    };
+    
+    // Estado
     let currentIndex = 0;
-    let visibleImages = [];
-
-    function updateVisibleImages() {
-        visibleImages = Array.from(document.querySelectorAll('.gallery-item:not(.hidden-item), .gallery-item.shown'));
+    let slidesPerView = 1;
+    let autoplayTimer = null;
+    let isDragging = false;
+    let startX = 0;
+    let currentTranslate = 0;
+    let prevTranslate = 0;
+    
+    // Calcular slides por vista según ancho de pantalla
+    function getSlidesPerView() {
+        const width = window.innerWidth;
+        if (width >= 1024) return 3;  // Desktop
+        if (width >= 768) return 2;   // Tablet
+        return 1;                      // Móvil
     }
-
-    function openLightbox(index) {
-        updateVisibleImages();
-        currentIndex = index;
-        if (visibleImages[currentIndex]) {
-            const img = visibleImages[currentIndex].querySelector('img');
-            lightboxImg.src = img.src;
-            lightboxImg.alt = img.alt;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
+    
+    // Calcular ancho de slide
+    function getSlideWidth() {
+        const viewport = carousel.querySelector('.gallery-viewport');
+        const viewportWidth = viewport.offsetWidth;
+        const totalGaps = (slidesPerView - 1) * CONFIG.gap;
+        return (viewportWidth - totalGaps) / slidesPerView;
+    }
+    
+    // Mover carrusel a índice específico
+    function goToSlide(index) {
+        const maxIndex = Math.max(0, slides.length - slidesPerView);
+        currentIndex = Math.max(0, Math.min(index, maxIndex));
+        
+        const slideWidth = getSlideWidth();
+        const offset = currentIndex * (slideWidth + CONFIG.gap);
+        track.style.transform = `translateX(-${offset}px)`;
+        
+        updateDots();
+        updateNavButtons();
+    }
+    
+    // Navegación
+    function goToPrev() {
+        goToSlide(currentIndex - 1);
+        resetAutoplay();
+    }
+    
+    function goToNext() {
+        const maxIndex = slides.length - slidesPerView;
+        if (currentIndex >= maxIndex) {
+            goToSlide(0);  // Volver al inicio
+        } else {
+            goToSlide(currentIndex + 1);
+        }
+        resetAutoplay();
+    }
+    
+    // Actualizar botones de navegación
+    function updateNavButtons() {
+        const maxIndex = slides.length - slidesPerView;
+        if (prevBtn) prevBtn.disabled = currentIndex === 0;
+        // nextBtn siempre habilitado (loop al inicio)
+    }
+    
+    // Crear y actualizar dots
+    function createDots() {
+        if (!dotsContainer) return;
+        
+        dotsContainer.innerHTML = '';
+        const numDots = Math.ceil(slides.length / slidesPerView);
+        
+        for (let i = 0; i < numDots; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'gallery-dot';
+            dot.setAttribute('aria-label', `Ir a grupo ${i + 1}`);
+            dot.setAttribute('role', 'tab');
+            dot.addEventListener('click', () => {
+                goToSlide(i * slidesPerView);
+                resetAutoplay();
+            });
+            dotsContainer.appendChild(dot);
+        }
+        
+        updateDots();
+    }
+    
+    function updateDots() {
+        if (!dotsContainer) return;
+        
+        const dots = dotsContainer.querySelectorAll('.gallery-dot');
+        const activeDotIndex = Math.floor(currentIndex / slidesPerView);
+        
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === activeDotIndex);
+            dot.setAttribute('aria-selected', index === activeDotIndex);
+        });
+    }
+    
+    // Autoplay
+    function startAutoplay() {
+        if (!CONFIG.autoplayEnabled) return;
+        
+        stopAutoplay();
+        autoplayTimer = setInterval(() => {
+            goToNext();
+        }, CONFIG.autoplayInterval);
+    }
+    
+    function stopAutoplay() {
+        if (autoplayTimer) {
+            clearInterval(autoplayTimer);
+            autoplayTimer = null;
         }
     }
-
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
+    
+    function resetAutoplay() {
+        stopAutoplay();
+        startAutoplay();
     }
-
-    function showPrev() {
-        updateVisibleImages();
-        currentIndex = (currentIndex - 1 + visibleImages.length) % visibleImages.length;
-        const img = visibleImages[currentIndex].querySelector('img');
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
+    
+    // Touch/Swipe support
+    function handleTouchStart(e) {
+        isDragging = true;
+        startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+        prevTranslate = currentIndex * (getSlideWidth() + CONFIG.gap);
+        stopAutoplay();
     }
-
-    function showNext() {
-        updateVisibleImages();
-        currentIndex = (currentIndex + 1) % visibleImages.length;
-        const img = visibleImages[currentIndex].querySelector('img');
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
+    
+    function handleTouchMove(e) {
+        if (!isDragging) return;
+        
+        const currentX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+        const diff = startX - currentX;
+        currentTranslate = prevTranslate + diff;
+        
+        // Limitar el arrastre
+        const maxTranslate = (slides.length - slidesPerView) * (getSlideWidth() + CONFIG.gap);
+        currentTranslate = Math.max(0, Math.min(currentTranslate, maxTranslate));
+        
+        track.style.transform = `translateX(-${currentTranslate}px)`;
     }
-
-    // Event listeners
-    galleryItems.forEach((item, index) => {
-        item.addEventListener('click', () => {
-            updateVisibleImages();
-            const visibleIndex = visibleImages.indexOf(item);
-            if (visibleIndex !== -1) {
-                openLightbox(visibleIndex);
+    
+    function handleTouchEnd(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        
+        const currentX = e.type.includes('mouse') ? e.pageX : (e.changedTouches ? e.changedTouches[0].clientX : startX);
+        const diff = startX - currentX;
+        const threshold = getSlideWidth() / 4;
+        
+        if (Math.abs(diff) > threshold) {
+            if (diff > 0) {
+                goToNext();
+            } else {
+                goToPrev();
             }
-        });
+        } else {
+            goToSlide(currentIndex);  // Volver a posición original
+        }
+        
+        startAutoplay();
+    }
+    
+    // Event listeners
+    if (prevBtn) prevBtn.addEventListener('click', goToPrev);
+    if (nextBtn) nextBtn.addEventListener('click', goToNext);
+    
+    // Touch events
+    track.addEventListener('touchstart', handleTouchStart, { passive: true });
+    track.addEventListener('touchmove', handleTouchMove, { passive: true });
+    track.addEventListener('touchend', handleTouchEnd);
+    
+    // Mouse drag (opcional para desktop)
+    track.addEventListener('mousedown', handleTouchStart);
+    track.addEventListener('mousemove', handleTouchMove);
+    track.addEventListener('mouseup', handleTouchEnd);
+    track.addEventListener('mouseleave', () => {
+        if (isDragging) handleTouchEnd({ pageX: startX });
     });
-
-    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-    if (lightboxPrev) lightboxPrev.addEventListener('click', showPrev);
-    if (lightboxNext) lightboxNext.addEventListener('click', showNext);
-
-    if (lightbox) {
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('active')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') showPrev();
-            if (e.key === 'ArrowRight') showNext();
-        });
+    
+    // Prevenir arrastre de imágenes
+    track.addEventListener('dragstart', e => e.preventDefault());
+    
+    // Pausar autoplay en hover
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', startAutoplay);
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        // Solo si el carrusel está visible en viewport
+        const rect = carousel.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        
+        if (!isVisible) return;
+        
+        if (e.key === 'ArrowLeft') {
+            goToPrev();
+        } else if (e.key === 'ArrowRight') {
+            goToNext();
+        }
+    });
+    
+    // Recalcular en resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            const newSlidesPerView = getSlidesPerView();
+            if (newSlidesPerView !== slidesPerView) {
+                slidesPerView = newSlidesPerView;
+                createDots();
+            }
+            goToSlide(currentIndex);
+        }, 100);
+    });
+    
+    // Inicialización
+    function init() {
+        slidesPerView = getSlidesPerView();
+        createDots();
+        goToSlide(0);
+        startAutoplay();
     }
-
-    // Mostrar más fotos
-    if (showMoreBtn && hiddenItems.length > 0) {
-        showMoreBtn.addEventListener('click', () => {
-            hiddenItems.forEach(item => {
-                item.classList.remove('hidden-item');
-                item.classList.add('shown');
-                item.style.display = '';
-            });
-            showMoreBtn.style.display = 'none';
-        });
-    }
+    
+    init();
 })();
 
 // ===== FAQ ACORDEÓN =====

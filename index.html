@@ -321,8 +321,8 @@
         </div>
     </section>
 
-    <!-- ========== GALERÍA ========== -->
-    <!-- Imágenes de: /img/esspecialidades/, /img/informacion/, /img/promocional/ -->
+    <!-- ========== GALERÍA CARRUSEL ========== -->
+    <!-- Imágenes de: /img/esspecialidades/, /img/promocional/ (NO usar /img/informacion/) -->
     <section id="galeria" class="py-20 lg:py-28 bg-urehabe-gray">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Encabezado -->
@@ -336,82 +336,80 @@
                 </p>
             </div>
             
-            <!-- Grid de Galería -->
-            <div class="gallery-grid">
-                <!-- 8 imágenes iniciales visibles -->
-                <div class="gallery-item">
-                    <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.02 PM2.jpeg" alt="UREHABE - Especialidades" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/informacion/WhatsApp Image 2026-01-30 at 6.56.04 PM1.jpeg" alt="UREHABE - Rehabilitación" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.03 PM5.jpeg" alt="UREHABE - Servicios" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.12 PM1.jpeg" alt="UREHABE - Tratamientos" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/informacion/WhatsApp Image 2026-01-30 at 6.56.04 PM5.jpeg" alt="UREHABE - Tecnología" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.06 PM2.jpeg" alt="UREHABE - Equipo médico" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.13 PM2.jpeg" alt="UREHABE - Consulta" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.10 PM4.jpeg" alt="UREHABE - Terapias" loading="lazy">
+            <!-- Carrusel de Galería -->
+            <div class="gallery-carousel" role="region" aria-label="Galería de imágenes">
+                <!-- Botón Anterior -->
+                <button class="gallery-nav gallery-prev" aria-label="Imagen anterior">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                
+                <!-- Contenedor del Track -->
+                <div class="gallery-viewport">
+                    <div class="gallery-track">
+                        <!-- Slide 1 -->
+                        <div class="gallery-slide">
+                            <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.02 PM2.jpeg" alt="UREHABE - Especialidades médicas" loading="lazy">
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="gallery-slide">
+                            <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.03 PM5.jpeg" alt="UREHABE - Servicios de rehabilitación" loading="lazy">
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="gallery-slide">
+                            <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.12 PM1.jpeg" alt="UREHABE - Tratamientos especializados" loading="lazy">
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="gallery-slide">
+                            <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.06 PM2.jpeg" alt="UREHABE - Equipo médico" loading="lazy">
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="gallery-slide">
+                            <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.13 PM2.jpeg" alt="UREHABE - Consulta especializada" loading="lazy">
+                        </div>
+                        <!-- Slide 6 -->
+                        <div class="gallery-slide">
+                            <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.10 PM4.jpeg" alt="UREHABE - Terapias físicas" loading="lazy">
+                        </div>
+                        <!-- Slide 7 -->
+                        <div class="gallery-slide">
+                            <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.13 PM4.jpeg" alt="UREHABE - Atención personalizada" loading="lazy">
+                        </div>
+                        <!-- Slide 8 -->
+                        <div class="gallery-slide">
+                            <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.03 PM6.jpeg" alt="UREHABE - Promociones" loading="lazy">
+                        </div>
+                        <!-- Slide 9 -->
+                        <div class="gallery-slide">
+                            <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.14 PM1.jpeg" alt="UREHABE - Rehabilitación integral" loading="lazy">
+                        </div>
+                        <!-- Slide 10 -->
+                        <div class="gallery-slide">
+                            <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.11 PM7.jpeg" alt="UREHABE - Tratamientos avanzados" loading="lazy">
+                        </div>
+                        <!-- Slide 11 -->
+                        <div class="gallery-slide">
+                            <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.14 PM6.jpeg" alt="UREHABE - Especialidad médica" loading="lazy">
+                        </div>
+                        <!-- Slide 12 -->
+                        <div class="gallery-slide">
+                            <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.13 PM1.jpeg" alt="UREHABE - Clínica" loading="lazy">
+                        </div>
+                    </div>
                 </div>
                 
-                <!-- Imágenes ocultas (se muestran con "Ver más") -->
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.13 PM4.jpeg" alt="UREHABE - Atención" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/informacion/WhatsApp Image 2026-01-30 at 6.56.04 PM6.jpeg" alt="UREHABE - Clínica" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.03 PM6.jpeg" alt="UREHABE - Promociones" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.13 PM5.jpeg" alt="UREHABE - Especialistas" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.10 PM5.jpeg" alt="UREHABE - Servicios" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.14 PM1.jpeg" alt="UREHABE - Rehabilitación" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/informacion/WhatsApp Image 2026-01-30 at 6.56.04 PM7.jpeg" alt="UREHABE - Instalaciones" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.11 PM7.jpeg" alt="UREHABE - Tratamiento" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.14 PM2.jpeg" alt="UREHABE - Consulta" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.13 PM.jpeg" alt="UREHABE - Promoción" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/esspecialidades/WhatsApp Image 2026-01-30 at 6.56.14 PM6.jpeg" alt="UREHABE - Especialidad" loading="lazy">
-                </div>
-                <div class="gallery-item hidden-item" style="display:none;">
-                    <img src="img/promocional/WhatsApp Image 2026-01-30 at 6.56.13 PM1.jpeg" alt="UREHABE - Info" loading="lazy">
-                </div>
-            </div>
-            
-            <!-- Botón Ver más -->
-            <div class="text-center mt-10">
-                <button id="gallery-show-more" class="inline-flex items-center gap-2 bg-urehabe-blue hover:bg-urehabe-blue-dark text-white px-8 py-3 rounded-full font-semibold transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                <!-- Botón Siguiente -->
+                <button class="gallery-nav gallery-next" aria-label="Imagen siguiente">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                     </svg>
-                    Ver más fotos
                 </button>
             </div>
+            
+            <!-- Dots de navegación -->
+            <div class="gallery-dots" role="tablist" aria-label="Navegación de galería"></div>
+            
         </div>
     </section>
 
@@ -647,8 +645,8 @@
             </div>
             
             <!-- ===== MÉDICOS ===== -->
-            <div class="mb-12">
-                <h3 class="text-xl font-bold text-urehabe-blue mb-6 flex items-center gap-3">
+            <div class="team-category mb-12">
+                <h3 class="team-category-title text-xl font-bold text-urehabe-blue mb-6">
                     <div class="w-10 h-10 bg-urehabe-blue/10 rounded-lg flex items-center justify-center">
                         <svg class="w-5 h-5 text-urehabe-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
@@ -656,7 +654,7 @@
                     </div>
                     Médicos
                 </h3>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="team-grid">
                     
                     <!-- Dr. Alfredo Suárez Patiño -->
                     <div class="team-card bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-sm hover:shadow-lg transition-shadow">
@@ -684,8 +682,8 @@
             </div>
             
             <!-- ===== TERAPIA FÍSICA ===== -->
-            <div class="mb-12">
-                <h3 class="text-xl font-bold text-urehabe-blue mb-6 flex items-center gap-3">
+            <div class="team-category mb-12">
+                <h3 class="team-category-title text-xl font-bold text-urehabe-blue mb-6">
                     <div class="w-10 h-10 bg-urehabe-teal/10 rounded-lg flex items-center justify-center">
                         <svg class="w-5 h-5 text-urehabe-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
@@ -693,7 +691,7 @@
                     </div>
                     Terapia Física y Rehabilitación
                 </h3>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="team-grid">
                     
                     <!-- Lic. Elizabeth Morales Loera -->
                     <div class="team-card bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-sm hover:shadow-lg transition-shadow">
@@ -754,8 +752,8 @@
             </div>
             
             <!-- ===== OTROS ===== -->
-            <div>
-                <h3 class="text-xl font-bold text-urehabe-blue mb-6 flex items-center gap-3">
+            <div class="team-category">
+                <h3 class="team-category-title text-xl font-bold text-urehabe-blue mb-6">
                     <div class="w-10 h-10 bg-urehabe-blue/10 rounded-lg flex items-center justify-center">
                         <svg class="w-5 h-5 text-urehabe-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -763,7 +761,7 @@
                     </div>
                     Otros Especialistas
                 </h3>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="team-grid">
                     
                     <!-- Personal Trainer Irma Heredia -->
                     <div class="team-card bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-sm hover:shadow-lg transition-shadow">
@@ -1189,26 +1187,6 @@
                 </div>
             </form>
         </div>
-    </div>
-
-    <!-- ========== LIGHTBOX GALERÍA ========== -->
-    <div id="lightbox" class="lightbox">
-        <button id="lightbox-close" class="lightbox-close" aria-label="Cerrar">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
-        </button>
-        <button id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-            </svg>
-        </button>
-        <img id="lightbox-img" src="" alt="UREHABE - Galería">
-        <button id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-        </button>
     </div>
 
     <!-- ========== BOTÓN FLOTANTE WHATSAPP ========== -->
